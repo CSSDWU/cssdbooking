@@ -8,38 +8,33 @@
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Font: Kanit -->
+  <!-- Font & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
-
-  <!-- Material Symbols (icons) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:FILL@0..1" />
 
   <style>
     :root{
-      --brand:  #4f46e5; /* indigo-600 */
-      --brand2: #6366f1; /* indigo-500 */
-      --brand3: #818cf8; /* indigo-400 */
-      --muted:  #64748b; /* slate-500 */
+      --brand:#4f46e5; /* indigo-600 */
+      --muted:#64748b;
+      --c-room1:#4f46e5; /* indigo */
+      --c-room2:#10b981; /* emerald */
+      --c-room3:#f59e0b; /* amber/orange */
     }
-    html, body { height: 100%; }
-    body { font-family: 'Kanit', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; }
-    .elevate { box-shadow: 0 10px 25px -10px rgba(2,6,23,.25), 0 8px 16px -8px rgba(2,6,23,.15); }
-    .mi { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 20px; display: inline-block; line-height: 1; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.55); backdrop-filter: blur(2px); display: none; z-index: 50; }
-    .modal { max-height: 86vh; overflow: auto; }
-    .toast-wrap { position: fixed; right: 1rem; bottom: 1rem; z-index: 60; display: flex; flex-direction: column; gap: .75rem; }
-    .loading-backdrop { position: fixed; inset: 0; background: rgba(255,255,255,.7); display: none; z-index: 70; align-items: center; justify-content: center; }
-    .spinner { width: 46px; height: 46px; border-radius: 9999px; border: 4px solid rgba(2,6,23,.2); border-top-color: var(--brand); animation: spin .9s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg);} }
-    th.sortable { cursor: pointer; user-select: none; }
-    th.sortable .sort-icon { opacity: .35; transition: opacity .15s; }
-    th.sortable:hover .sort-icon { opacity: .9; }
-    .room-dot { width: .5rem; height: .5rem; border-radius: 9999px; display: inline-block; }
-    .chip { font-size: 11px; padding: 2px 6px; border-radius: 8px; border: 1px solid transparent; }
-    .legend-dot { width: .6rem; height: .6rem; border-radius: 9999px; display: inline-block; }
+    body{ font-family:'Kanit',system-ui,Segoe UI,Roboto,Arial,sans-serif; }
+    .elevate{ box-shadow:0 10px 25px -10px rgba(2,6,23,.25),0 8px 16px -8px rgba(2,6,23,.15); }
+    .mi{ font-family:'Material Symbols Outlined'; font-size:20px; line-height:1; }
+    .cal-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:.5rem; }
+    .modal-backdrop{ position:fixed; inset:0; background:rgba(2,6,23,.55); backdrop-filter:blur(2px); display:none; z-index:50; }
+    .modal{ max-height:86vh; overflow:auto; }
+    .toast-wrap{ position:fixed; right:1rem; bottom:1rem; z-index:60; display:flex; flex-direction:column; gap:.75rem; }
+    .loading-backdrop{ position:fixed; inset:0; background:rgba(255,255,255,.7); display:none; z-index:70; align-items:center; justify-content:center; }
+    .spinner{ width:46px; height:46px; border-radius:9999px; border:4px solid rgba(2,6,23,.2); border-top-color:var(--brand); animation:spin .9s linear infinite; }
+    @keyframes spin{ to{ transform:rotate(360deg);} }
+    th.sortable{ cursor:pointer; user-select:none; }
+    th.sortable .sort-icon{ opacity:.35; transition:opacity .15s; }
+    th.sortable:hover .sort-icon{ opacity:.9; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
@@ -48,7 +43,11 @@
     <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
       <div class="flex items-center gap-3">
         <span class="mi text-white/90 text-3xl">event</span>
-        <h1 class="text-2xl sm:text-3xl font-semibold leading-tight">ระบบจอง “ห้องประชุม – ศูนย์ส่งเสริมและพัฒนานักศึกษา”</h1>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-semibold leading-tight">
+            ระบบจอง “ห้องประชุม – ศูนย์ส่งเสริมและพัฒนานักศึกษา”
+          </h1>
+        </div>
       </div>
       <div class="flex items-center gap-2">
         <span id="adminBadge" class="hidden rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1 text-sm">Admin</span>
@@ -64,34 +63,7 @@
 
   <!-- Main -->
   <main class="max-w-7xl mx-auto px-3 sm:px-4 py-6 space-y-6">
-
-    <!-- Filters -->
-    <section class="bg-white rounded-2xl p-3 sm:p-5 elevate">
-      <div class="flex flex-col md:flex-row md:items-center gap-3 md:justify-between">
-        <div>
-          <div class="font-semibold mb-1">ตัวกรองห้องประชุม</div>
-          <div class="flex flex-wrap gap-2">
-            <button class="roomFilter rounded-full px-3 py-1.5 border text-sm" data-room="ห้องประชุม ศสพน.(อาคารไทยบุรี)">
-              <span class="legend-dot" style="background:#4f46e5"></span> ห้องประชุม ศสพน.(อาคารไทยบุรี)
-            </button>
-            <button class="roomFilter rounded-full px-3 py-1.5 border text-sm" data-room="ห้องประชุม 1 ชั้น 1 (วิทยาศาสตร์การกีฬา)">
-              <span class="legend-dot" style="background:#6366f1"></span> ห้องประชุม 1 ชั้น 1 (วิทยาศาสตร์การกีฬา)
-            </button>
-            <button class="roomFilter rounded-full px-3 py-1.5 border text-sm" data-room="ห้องประชุม 2 ชั้น 2 (วิทยาศาสตร์การกีฬา)">
-              <span class="legend-dot" style="background:#818cf8"></span> ห้องประชุม 2 ชั้น 2 (วิทยาศาสตร์การกีฬา)
-            </button>
-            <button id="roomAllBtn" class="rounded-full px-3 py-1.5 border text-sm">แสดงทุกห้อง</button>
-          </div>
-        </div>
-        <div class="text-xs sm:text-sm text-slate-600">
-          สีห้อง: <span class="legend-dot" style="background:#4f46e5"></span>ศสพน. ·
-          <span class="legend-dot" style="background:#6366f1"></span>1 ชั้น 1 ·
-          <span class="legend-dot" style="background:#818cf8"></span>2 ชั้น 2
-        </div>
-      </div>
-    </section>
-
-    <!-- Calendar Card -->
+    <!-- Calendar -->
     <section class="bg-white rounded-2xl p-3 sm:p-6 elevate">
       <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between mb-4">
         <div class="flex items-center gap-2">
@@ -101,9 +73,9 @@
         </div>
         <h2 id="monthLabel" class="text-lg sm:text-xl font-semibold text-slate-900"></h2>
         <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-600">
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#4f46e5"></span>ศสพน.</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#6366f1"></span>1 ชั้น 1</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:#818cf8"></span>2 ชั้น 2</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--c-room1)"></span>ศสพน.(อาคารไทยบุรี)</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--c-room2)"></span>ห้อง 1 ชั้น 1</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full" style="background:var(--c-room3)"></span>ห้อง 2 ชั้น 2</span>
         </div>
       </div>
 
@@ -111,12 +83,10 @@
       <div class="cal-grid text-center text-[10px] sm:text-xs uppercase tracking-wide text-slate-500">
         <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
       </div>
-
-      <!-- Calendar grid -->
       <div id="calendarGrid" class="cal-grid mt-2"></div>
     </section>
 
-    <!-- Booking table -->
+    <!-- Table -->
     <section class="bg-white rounded-2xl p-3 sm:p-6 elevate">
       <div class="flex flex-col sm:flex-row gap-3 sm:items-center justify-between mb-4">
         <h3 class="text-lg font-semibold">ตารางรายการจอง</h3>
@@ -132,12 +102,12 @@
         <table class="min-w-full text-xs sm:text-sm">
           <thead>
             <tr class="text-left border-b border-slate-200">
-              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="room">ห้อง <span class="mi sort-icon">unfold_more</span></th>
-              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="date">วันที่ <span class="mi sort-icon">unfold_more</span></th>
-              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="time">ช่วงเวลาเริ่มต้น - สิ้นสุด <span class="mi sort-icon">unfold_more</span></th>
-              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="title">หัวข้อเรื่องประชุม <span class="mi sort-icon">unfold_more</span></th>
-              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="attendees">จำนวนคน <span class="mi sort-icon">unfold_more</span></th>
-              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="booker">ชื่อผู้จอง <span class="mi sort-icon">unfold_more</span></th>
+              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="date">วันที่ <span class="mi sort-icon align-middle">unfold_more</span></th>
+              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="time">ช่วงเวลาเริ่มต้น - สิ้นสุด <span class="mi sort-icon align-middle">unfold_more</span></th>
+              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="title">หัวข้อเรื่องประชุม <span class="mi sort-icon align-middle">unfold_more</span></th>
+              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="attendees">จำนวนคน <span class="mi sort-icon align-middle">unfold_more</span></th>
+              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="booker">ชื่อผู้จอง <span class="mi sort-icon align-middle">unfold_more</span></th>
+              <th class="py-2 px-3 font-medium text-slate-600 sortable" data-key="room">ห้อง <span class="mi sort-icon align-middle">unfold_more</span></th>
               <th class="py-2 pl-3 font-medium text-slate-600">จัดการ</th>
             </tr>
           </thead>
@@ -165,16 +135,16 @@
     </div>
   </footer>
 
-  <!-- Day detail modal -->
+  <!-- Day modal -->
   <div id="dayModal" class="modal-backdrop">
     <div class="mx-auto w-[95%] max-w-2xl mt-10">
       <div class="bg-white rounded-2xl p-5 elevate modal">
         <div class="flex items-start justify-between">
           <div>
-            <h4 id="dayModalTitle" class="text-lg font-semibold">รายละเอียดการจอง</h4>
+            <h4 id="dayModalTitle" class="text-lg font-semibold">การจองประจำวัน</h4>
             <p id="dayModalSub" class="text-sm text-slate-500"></p>
           </div>
-        <button class="rounded-lg p-2 hover:bg-slate-50" onclick="closeDayModal()"><span class="mi">close</span></button>
+          <button class="rounded-lg p-2 hover:bg-slate-50" onclick="closeDayModal()"><span class="mi">close</span></button>
         </div>
         <div id="dayModalBody" class="mt-4 space-y-3"></div>
         <div class="mt-5 flex items-center justify-end gap-2">
@@ -187,23 +157,23 @@
     </div>
   </div>
 
-  <!-- Create / Edit Booking modal -->
+  <!-- Create/Edit modal -->
   <div id="createModal" class="modal-backdrop">
     <div class="mx-auto w-[95%] max-w-3xl mt-8">
       <form id="createForm" class="bg-white rounded-2xl p-5 elevate modal" onsubmit="handleCreateSubmit(event)">
         <div class="flex items-start justify-between">
           <div>
             <h4 id="createModalTitle" class="text-lg font-semibold">สร้างการจองห้องประชุม</h4>
-            <p class="text-sm text-slate-500">โปรดเลือกห้องก่อน แล้วเลือกวันและเวลา</p>
+            <p class="text-sm text-slate-500">หน่วยงาน: ศูนย์ส่งเสริมและพัฒนานักศึกษา</p>
           </div>
           <button type="button" class="rounded-lg p-2 hover:bg-slate-50" onclick="closeCreateModal()"><span class="mi">close</span></button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
           <div class="space-y-1 sm:col-span-2">
-            <label class="text-sm text-slate-700">เลือกห้องประชุม<span class="text-red-500">*</span></label>
+            <label class="text-sm text-slate-700">ห้องประชุม<span class="text-red-500">*</span></label>
             <select id="roomSel" class="w-full rounded-lg border border-slate-300 px-3 py-2" required>
-              <option value="" disabled selected>— เลือกห้องประชุม —</option>
+              <option value="" selected disabled>— เลือกห้องประชุม —</option>
               <option>ห้องประชุม ศสพน.(อาคารไทยบุรี)</option>
               <option>ห้องประชุม 1 ชั้น 1 (วิทยาศาสตร์การกีฬา)</option>
               <option>ห้องประชุม 2 ชั้น 2 (วิทยาศาสตร์การกีฬา)</option>
@@ -215,7 +185,6 @@
             <input id="startDateInput" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2" required />
             <p class="text-xs text-slate-500">สำหรับจองหลายวัน ให้เลือก “วันที่สิ้นสุด” ด้านขวา</p>
           </div>
-
           <div class="space-y-1">
             <label class="text-sm text-slate-700">วันที่สิ้นสุด<span class="text-red-500">*</span></label>
             <input id="endDateInput" type="date" class="w-full rounded-lg border border-slate-300 px-3 py-2" required />
@@ -226,11 +195,19 @@
             <label class="text-sm text-slate-700">เวลาเริ่มต้น<span class="text-red-500">*</span></label>
             <select id="startSel" class="w-full rounded-lg border border-slate-300 px-3 py-2" required></select>
           </div>
-
           <div class="space-y-1">
             <label class="text-sm text-slate-700">เวลาสิ้นสุด<span class="text-red-500">*</span></label>
             <select id="endSel" class="w-full rounded-lg border border-slate-300 px-3 py-2" required></select>
             <p id="timeHelp" class="text-xs text-slate-500"></p>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-sm text-slate-700">ผู้จอง<span class="text-red-500">*</span></label>
+            <input id="bookerInput" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="เช่น นายสมชาย ใจดี" required />
+          </div>
+          <div class="space-y-1">
+            <label class="text-sm text-slate-700">จำนวนคน (ตัวเลขเท่านั้น)<span class="text-red-500">*</span></label>
+            <input id="attInput" type="number" min="1" step="1" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="เช่น 20" required />
           </div>
 
           <div class="space-y-1 sm:col-span-2">
@@ -238,19 +215,11 @@
             <input id="titleInput" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="เช่น ประชุมคณะทำงาน..." required />
           </div>
 
-          <div class="space-y-1">
-            <label class="text-sm text-slate-700">จำนวนคน (ตัวเลขเท่านั้น)<span class="text-red-500">*</span></label>
-            <input id="attInput" type="number" min="1" step="1" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="เช่น 20" required />
-          </div>
-
-          <div class="space-y-1">
-            <label class="text-sm text-slate-700">ผู้จอง (พิมพ์ชื่อ-สกุล)<span class="text-red-500">*</span></label>
-            <input id="bookerInput" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="เช่น นายสมชาย ใจดี" required />
-          </div>
-
           <div class="sm:col-span-2">
             <div class="rounded-xl border border-slate-200 p-3 bg-slate-50">
-              <div class="flex items-center gap-2 text-slate-700 text-sm font-medium mb-2"><span class="mi">info</span> รายการที่ถูกจองแล้ว (อิง “วันเริ่มต้น” และ “ห้องที่เลือก”)</div>
+              <div class="flex items-center gap-2 text-slate-700 text-sm font-medium mb-2">
+                <span class="mi">info</span> รายการที่ถูกจองแล้ว (อิงวันเริ่มต้น/ห้องที่เลือก)
+              </div>
               <ul id="bookedList" class="text-xs sm:text-sm space-y-1 text-slate-700">
                 <li class="text-slate-500">— ยังไม่มีข้อมูล —</li>
               </ul>
@@ -268,7 +237,7 @@
     </div>
   </div>
 
-  <!-- Admin login modal -->
+  <!-- Admin modal -->
   <div id="adminModal" class="modal-backdrop">
     <div class="mx-auto w-[95%] max-w-md mt-20">
       <form id="adminForm" class="bg-white rounded-2xl p-5 elevate modal" onsubmit="handleAdminLogin(event)">
@@ -285,11 +254,11 @@
         <div id="adminFields" class="grid grid-cols-1 gap-3 mt-4">
           <div>
             <label class="text-sm text-slate-700">ผู้ใช้</label>
-            <input id="adminUser" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="dssdwu" />
+            <input id="adminUser" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="เช่น dssdwu" />
           </div>
           <div>
             <label class="text-sm text-slate-700">รหัสผ่าน</label>
-            <input id="adminPass" type="password" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="dssd2566" />
+            <input id="adminPass" type="password" class="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="เช่น dssd2566" />
           </div>
         </div>
         <div class="mt-5 flex items-center justify-end gap-2">
@@ -312,35 +281,75 @@
   </div>
 
   <script>
-  /************ CONFIG: วาง URL Web App จาก Apps Script ************/
-  const API_URL = 'https://script.google.com/macros/s/AKfycbxg8RqH6jDNHd9QHk4l5xmM5q8XGuJRR8fASRG6EyHB1JG3fjZfJf6VwTk7NxWB7QEvTg/exec';
+  /******** CONFIG: URL ของ Web App ********/
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxg8RqH6jDNHd9QHk4l5xmM5q8XGuJRR8fASRG6EyHB1JG3fjZfJf6VwTk7NxWB7QEvTg/exec'; // <-- ใส่ URL web app ของคุณ
 
-  /************ ROOMS + COLORS ************/
+  /******** Global ********/
   const ROOMS = [
-    { name: 'ห้องประชุม ศสพน.(อาคารไทยบุรี)',                color: '#4f46e5' },
-    { name: 'ห้องประชุม 1 ชั้น 1 (วิทยาศาสตร์การกีฬา)',       color: '#6366f1' },
-    { name: 'ห้องประชุม 2 ชั้น 2 (วิทยาศาสตร์การกีฬา)',       color: '#818cf8' },
+    'ห้องประชุม ศสพน.(อาคารไทยบุรี)',
+    'ห้องประชุม 1 ชั้น 1 (วิทยาศาสตร์การกีฬา)',
+    'ห้องประชุม 2 ชั้น 2 (วิทยาศาสตร์การกีฬา)',
   ];
-  const roomColor = (room)=> (ROOMS.find(r=>r.name===room)||{}).color || '#4f46e5';
+  const ROOM_COLOR = {
+    [ROOMS[0]]: 'var(--c-room1)',
+    [ROOMS[1]]: 'var(--c-room2)',
+    [ROOMS[2]]: 'var(--c-room3)',
+  };
 
-  /************ Global State ************/
-  const dayNames = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
-  const monthNamesTh = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  const START_MINUTES = 8*60 + 30;
+  const END_MINUTES   = 22*60;
+  const STEP = 30;
 
-  const START_MINUTES = 8*60 + 30, END_MINUTES = 22*60, STEP = 30;
+  const dayNames = ["อาทิตย์","จันทร์","อังคาร","พุธ","พฤหัสบดี","ศุกร์","เสาร์"];
+  const monthNamesTh = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
 
   let currentEditingId = null;
   let currentYear, currentMonth;
-  let bookings = [];        // ทั้งหมดจาก API
-  let activeRooms = new Set(ROOMS.map(r=>r.name)); // เริ่มต้น = แสดงทุกห้อง
+  let bookings = [];
 
-  /************ Helpers ************/
-  const minutesToHHMM = (t)=> `${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
-  const hhmmToMinutes = (s)=>{ const [h,m]=s.split(':').map(Number); return h*60+m; }
-  function timePoints(){ const pts=[]; for(let t=START_MINUTES;t<=END_MINUTES;t+=STEP) pts.push(minutesToHHMM(t)); return pts; }
-  const timeToIndex = (hhmm)=> Math.round((hhmmToMinutes(hhmm)-START_MINUTES)/STEP);
-  const indexToTime = (idx)=> minutesToHHMM(START_MINUTES + idx*STEP);
-  const todayYMD = ()=>{ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+  /******** Helpers ********/
+  function showBackdrop(id, show){ document.getElementById(id).style.display = show ? "block" : "none"; }
+  function showLoading(show){ document.getElementById("loading").style.display = show? "flex":"none"; }
+  function showToast(msg, type="info"){
+    const wrap = document.getElementById("toastWrap");
+    const div = document.createElement("div");
+    const color = type==="ok" ? "bg-green-600" : type==="err" ? "bg-red-600" : "bg-slate-800";
+    const icon = type==="ok" ? "check_circle" : type==="err" ? "error" : "info";
+    div.className = `text-white ${color} rounded-xl px-4 py-3 elevate flex items-start gap-2 w-[min(92vw,420px)]`;
+    div.innerHTML = `<span class="mi">${icon}</span> <div class="text-sm leading-5">${msg}</div>`;
+    wrap.appendChild(div);
+    setTimeout(()=>{ div.style.opacity="0"; div.style.transform="translateY(10px)"; }, 2600);
+    setTimeout(()=>{ wrap.removeChild(div); }, 3000);
+  }
+
+  function minutesToHHMM(total){ const h=String(Math.floor(total/60)).padStart(2,"0"); const m=String(total%60).padStart(2,"0"); return `${h}:${m}`; }
+  function timePoints(){ const pts=[]; for(let t=START_MINUTES; t<=END_MINUTES; t+=STEP) pts.push(minutesToHHMM(t)); return pts; }
+
+  function sanitizeTime(val){
+    if(!val) return '';
+    // already HH:mm
+    let s = String(val).trim();
+    let m = s.match(/^(\d{1,2}):(\d{1,2})$/);
+    if (m) return ('0'+m[1]).slice(-2)+':'+('0'+m[2]).slice(-2);
+    // number fraction (rare)
+    const n = Number(s);
+    if (!isNaN(n) && n>0 && n<1) {
+      const total = Math.round(n*24*60);
+      return minutesToHHMM(total);
+    }
+    // ISO or 1899/1970 etc
+    const d = new Date(s);
+    if (!isNaN(d.getTime())) {
+      return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+    return s;
+  }
+  function hhmmToMinutes(hhmm){
+    const [h,m]=sanitizeTime(hhmm).split(":").map(Number);
+    return h*60+m;
+  }
+  function timeToIndex(hhmm){ return Math.round((hhmmToMinutes(hhmm)-START_MINUTES)/STEP); }
+  function indexToTime(idx){ return minutesToHHMM(START_MINUTES + idx*STEP); }
   function fmtDateTh(dStr){
     if (!dStr) return '';
     let v = String(dStr);
@@ -354,35 +363,22 @@
     }
     return v;
   }
+  function todayYMD(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
 
-  function showBackdrop(id, show){ document.getElementById(id).style.display = show ? 'block':'none'; }
-  function showToast(msg, type='info'){
-    const wrap = document.getElementById('toastWrap');
-    const el = document.createElement('div');
-    const color = type==='ok' ? 'bg-green-600' : type==='err' ? 'bg-red-600' : 'bg-slate-800';
-    const icon  = type==='ok' ? 'check_circle' : type==='err' ? 'error' : 'info';
-    el.className = `text-white ${color} rounded-xl px-4 py-3 elevate flex items-start gap-2 w-[min(92vw,420px)]`;
-    el.innerHTML = `<span class="mi">${icon}</span><div class="text-sm leading-5">${msg}</div>`;
-    wrap.appendChild(el);
-    setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(10px)'; },2600);
-    setTimeout(()=>{ wrap.removeChild(el); },3000);
-  }
-  const showLoading = (b)=> document.getElementById('loading').style.display = b ? 'flex':'none';
-
-  /************ API Calls (POST form + GET fallback) ************/
+  /******** API ********/
   async function apiList(){
-    const res = await fetch(API_URL);
+    const res = await fetch(API_URL+'?ts='+Date.now());
     const j = await res.json();
-    if(!j.ok) throw new Error(j.error||'list_failed');
-    return j.rows||[];
+    if(!j.ok) throw new Error(j.error||"list_failed");
+    return j.rows || [];
   }
-  const toForm = (obj)=> 'payload=' + encodeURIComponent(JSON.stringify(obj));
-  async function apiGET(action,payload){
-    const u = new URL(API_URL);
-    u.searchParams.set('action', action);
-    u.searchParams.set('payload', JSON.stringify(payload));
-    u.searchParams.set('ts', Date.now().toString());
-    const res = await fetch(u.toString());
+  function toForm(bodyObj){ return 'payload=' + encodeURIComponent(JSON.stringify(bodyObj)); }
+  async function apiGET(action, payload){
+    const url = new URL(API_URL);
+    url.searchParams.set('action', action);
+    url.searchParams.set('payload', JSON.stringify(payload));
+    url.searchParams.set('ts', Date.now().toString());
+    const res = await fetch(url.toString());
     return await res.json();
   }
   async function tryPostThenGet(action, payload){
@@ -393,274 +389,213 @@
         body: toForm({action, ...payload})
       });
       return await res.json();
-    }catch(_){
+    }catch(e){
       return await apiGET(action, payload);
     }
   }
-  async function apiCreateSingle(bk){ const j = await tryPostThenGet('create', bk); if(!j.ok) throw j; return j; }
-  async function apiCreateRange(payload){ const j = await tryPostThenGet('create_range', payload); if(!j.ok) throw j; return j; }
-  async function apiUpdate(id, bk){ const j = await tryPostThenGet('update', {id, ...bk}); if(!j.ok) throw j; return j; }
-  async function apiDelete(id){ const j = await tryPostThenGet('delete', {id}); if(!j.ok) throw j; return j; }
+  async function apiCreateSingle(bk){ const j=await tryPostThenGet('create', bk); if(!j.ok) throw j; return j; }
+  async function apiCreateRange(payload){ const j=await tryPostThenGet('create_range', payload); if(!j.ok) throw j; return j; }
+  async function apiUpdate(id, bk){ const j=await tryPostThenGet('update', {id, ...bk}); if(!j.ok) throw j; return j; }
+  async function apiDelete(id){ const j=await tryPostThenGet('delete', {id}); if(!j.ok) throw j; return j; }
 
-  /************ Admin ************/
-  const isAdmin = ()=> sessionStorage.getItem('isAdmin')==='1';
-  function setAdmin(flag){ sessionStorage.setItem('isAdmin', flag?'1':'0'); updateAdminUI(); refreshAll(); }
-  function updateAdminUI(){ document.getElementById('adminBadge').classList.toggle('hidden', !isAdmin()); }
+  /******** Admin ********/
+  function isAdmin(){ return sessionStorage.getItem("isAdmin")==="1"; }
+  function setAdmin(flag){ sessionStorage.setItem("isAdmin", flag ? "1":"0"); updateAdminUI(); refreshAll(); }
+  function updateAdminUI(){ document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin()); }
   function openAdminModal(){
     const logged = isAdmin();
-    showBackdrop('adminModal', true);
-    document.getElementById('adminLoggedBox').classList.toggle('hidden', !logged);
-    document.getElementById('adminFields').classList.toggle('hidden', logged);
-    document.getElementById('logoutBtn').classList.toggle('hidden', !logged);
+    showBackdrop("adminModal", true);
+    document.getElementById("adminLoggedBox").classList.toggle("hidden", !logged);
+    document.getElementById("adminFields").classList.toggle("hidden", logged);
+    document.getElementById("logoutBtn").classList.toggle("hidden", !logged);
   }
-  const closeAdminModal = ()=> showBackdrop('adminModal', false);
+  function closeAdminModal(){ showBackdrop("adminModal", false); }
   function handleAdminLogin(e){
     e.preventDefault();
-    const u = (document.getElementById('adminUser').value||'').trim();
-    const p = (document.getElementById('adminPass').value||'').trim();
-    if(u==='dssdwu' && p==='dssd2566'){ setAdmin(true); showToast('เข้าสู่ระบบผู้ดูแลสำเร็จ','ok'); closeAdminModal(); }
-    else showToast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง','err');
+    const u=(document.getElementById("adminUser").value||"").trim();
+    const p=(document.getElementById("adminPass").value||"").trim();
+    if(u==="dssdwu" && p==="dssd2566"){ setAdmin(true); showToast("เข้าสู่ระบบผู้ดูแลสำเร็จ","ok"); closeAdminModal(); }
+    else showToast("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง","err");
   }
-  function doLogout(){ setAdmin(false); showToast('ออกจากระบบแล้ว','ok'); closeAdminModal(); }
+  function doLogout(){ setAdmin(false); showToast("ออกจากระบบแล้ว","ok"); closeAdminModal(); }
 
-  /************ Calendar ************/
+  /******** Calendar ********/
   function renderCalendar(){
-    const cal = document.getElementById('calendarGrid');
-    cal.innerHTML = '';
+    const cal = document.getElementById("calendarGrid");
+    cal.innerHTML = "";
     const first = new Date(currentYear, currentMonth, 1);
     const firstDay = first.getDay();
     const last = new Date(currentYear, currentMonth+1, 0);
     const lastDate = last.getDate();
-
-    document.getElementById('monthLabel').textContent = `${monthNamesTh[currentMonth]} ${currentYear}`;
+    document.getElementById("monthLabel").textContent = `${monthNamesTh[currentMonth]} ${currentYear}`;
 
     for(let i=0;i<firstDay;i++){
-      const div = document.createElement('div');
-      div.className = 'rounded-xl border border-dashed border-slate-200/60 h-20 sm:h-24 md:h-28 bg-slate-50/40';
+      const div = document.createElement("div");
+      div.className = "rounded-xl border border-dashed border-slate-200/60 h-20 sm:h-24 md:h-28 bg-slate-50/40";
       cal.appendChild(div);
     }
 
     const today = todayYMD();
     for(let d=1; d<=lastDate; d++){
-      const ymd = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-      const daily = bookings.filter(x => x.date === ymd && activeRooms.has(x.room));
-      const card = document.createElement('button');
-      card.className = 'text-left rounded-xl border h-24 sm:h-28 md:h-32 p-2 flex flex-col justify-between hover:border-indigo-300 transition bg-white border-slate-200';
+      const ymd = `${currentYear}-${String(currentMonth+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+      const daily = bookings.filter(x => x.date === ymd);
+      const card = document.createElement("button");
+      card.className = "text-left rounded-xl border h-20 sm:h-24 md:h-28 p-2 flex flex-col justify-between hover:border-indigo-300 transition bg-white border-slate-200";
 
-      const top = document.createElement('div');
-      top.className = 'flex items-center justify-between';
-      const dn = document.createElement('div');
-      dn.className = 'text-sm font-semibold';
+      const top = document.createElement("div");
+      top.className = "flex items-center justify-between";
+      const dn = document.createElement("div");
+      dn.className = "text-sm font-semibold";
       dn.textContent = d;
-      const bdg = document.createElement('span');
-      bdg.className = 'text-[10px] rounded-full px-2 py-0.5';
-      if (ymd===today){ bdg.textContent = 'วันนี้'; bdg.classList.add('bg-indigo-50','text-indigo-700','border','border-indigo-200'); }
+      const bdg = document.createElement("span");
+      bdg.className = "text-[10px] rounded-full px-2 py-0.5";
+      if(ymd===today){ bdg.textContent="วันนี้"; bdg.classList.add("bg-indigo-50","text-indigo-700","border","border-indigo-200"); }
       top.appendChild(dn); top.appendChild(bdg);
 
-      const list = document.createElement('div');
-      list.className = 'space-y-1';
-      daily
-        .sort((a,b)=> timeToIndex(a.start)-timeToIndex(b.start))
-        .slice(0,4)
-        .forEach(bk=>{
-          const it = document.createElement('div');
-          it.className = 'chip truncate';
-          it.style.background = (roomColor(bk.room)+'20');
-          it.style.borderColor = roomColor(bk.room);
-          it.style.color = '#111827';
-          it.textContent = `${bk.start}-${bk.end} • ${bk.title}`;
-          list.appendChild(it);
-        });
-      if(daily.length>4){
-        const more = document.createElement('div');
-        more.className = 'text-[11px] text-slate-500';
-        more.textContent = `+ อีก ${daily.length-4} รายการ`;
+      const list = document.createElement("div");
+      list.className = "space-y-1";
+      daily.sort((a,b)=> hhmmToMinutes(a.start)-hhmmToMinutes(b.start))
+           .slice(0,3)
+           .forEach(bk=>{
+              const it=document.createElement("div");
+              const color = ROOM_COLOR[bk.room] || 'var(--c-room1)';
+              it.className="text-[11px] px-2 py-1 rounded-md border truncate";
+              it.style.background = color + '20';   // 12% opacity bg
+              it.style.color = '#111827';
+              it.style.borderColor = color;
+              it.textContent = `${sanitizeTime(bk.start)}-${sanitizeTime(bk.end)} • ${bk.title}`;
+              list.appendChild(it);
+           });
+      if(daily.length>3){
+        const more=document.createElement("div");
+        more.className="text-[11px] text-slate-500";
+        more.textContent = `+ อีก ${daily.length-3} รายการ`;
         list.appendChild(more);
       }
 
       card.appendChild(top);
       card.appendChild(list);
 
-      const dots = document.createElement('div');
-      dots.className = 'flex items-center gap-1';
-      Array.from(new Set(daily.map(x=>x.room))).forEach(r=>{
-        const s = document.createElement('span'); s.className='room-dot'; s.style.background = roomColor(r);
-        dots.appendChild(s);
-      });
-      card.appendChild(dots);
+      // dot = มีอย่างน้อยหนึ่งห้อง
+      const dot = document.createElement("span");
+      dot.className = `w-2 h-2 rounded-full`;
+      dot.style.background = daily.length ? 'var(--c-room1)' : '#cbd5e1';
+      card.appendChild(dot);
 
-      card.addEventListener('click', ()=> openDayModal(ymd));
+      card.addEventListener("click", ()=> openDayModal(ymd));
       cal.appendChild(card);
     }
   }
 
   function openDayModal(ymd){
-    const d = new Date(ymd+'T00:00:00');
+    const d = new Date(ymd+"T00:00:00");
     const label = `${dayNames[d.getDay()]}ที่ ${d.getDate()} ${monthNamesTh[d.getMonth()]} ${d.getFullYear()}`;
-    document.getElementById('dayModalTitle').textContent = 'การจองประจำวัน';
-    document.getElementById('dayModalSub').textContent = label;
+    document.getElementById("dayModalTitle").textContent = "การจองประจำวัน";
+    document.getElementById("dayModalSub").textContent = label;
 
-    const body = document.getElementById('dayModalBody');
-    body.innerHTML = '';
-
-    const daily = bookings
-      .filter(x => x.date===ymd && activeRooms.has(x.room))
-      .sort((a,b)=> timeToIndex(a.start) - timeToIndex(b.start));
+    const body = document.getElementById("dayModalBody");
+    body.innerHTML = "";
+    const daily = bookings.filter(x => x.date===ymd)
+                          .sort((a,b)=> hhmmToMinutes(a.start)-hhmmToMinutes(b.start));
 
     if(daily.length===0){
-      body.innerHTML = `<div class="text-slate-600 text-sm">ยังไม่มีการจองที่ตรงกับตัวกรองห้อง</div>`;
+      body.innerHTML = `<div class="text-slate-600 text-sm">ยังไม่มีการจองในวันนี้</div>`;
     }else{
       daily.forEach(bk=>{
-        const row = document.createElement('div');
-        row.className = 'rounded-xl border border-slate-200 p-3 flex items-start justify-between';
+        const row = document.createElement("div");
+        row.className = "rounded-xl border border-slate-200 p-3 flex items-start justify-between";
+        const color = ROOM_COLOR[bk.room] || 'var(--c-room1)';
         row.innerHTML = `
           <div class="text-sm">
-            <div class="font-medium">
-              <span class="inline-flex items-center gap-1 mr-2">
-                <span class="room-dot" style="background:${roomColor(bk.room)}"></span>
-                ${bk.room}
-              </span>
-              ${bk.start} - ${bk.end} • ${bk.title}
+            <div class="inline-flex items-center gap-2 px-2 py-1 rounded-md border" style="background:${color}20;border-color:${color}">
+              <span class="w-2 h-2 rounded-full" style="background:${color}"></span>
+              <span class="font-medium">${bk.room}</span>
+              <span>${sanitizeTime(bk.start)} – ${sanitizeTime(bk.end)}</span>
+              <span>• ${bk.title}</span>
             </div>
-            <div class="text-slate-600">ผู้จอง: ${bk.booker} • จำนวน ${bk.attendees} คน</div>
+            <div class="text-slate-600 mt-1">ผู้จอง: ${bk.booker} • จำนวน ${bk.attendees} คน</div>
           </div>
           <div class="flex items-center gap-1" data-id="${bk.id}">
             ${isAdmin() ? `
               <button class="rounded-lg p-2 hover:bg-slate-50" title="แก้ไข"><span class="mi text-amber-600">edit</span></button>
-              <button class="rounded-lg p-2 hover:bg-slate-50" title="ลบ"><span class="mi text-red-600">delete</span></button>
-            ` : ``}
+              <button class="rounded-lg p-2 hover:bg-slate-50" title="ลบ"><span class="mi text-red-600">delete</span></button>` : ``}
           </div>
         `;
         if(isAdmin()){
           const btns = row.querySelector('[data-id]');
           const id = bk.id;
-          btns.children[0].addEventListener('click', ()=> { openEditModal(id); closeDayModal(); });
-          btns.children[1].addEventListener('click', async ()=>{
-            if(!confirm('ยืนยันการลบรายการนี้?')) return;
+          btns.children[0]?.addEventListener("click", ()=> { openEditModal(id); closeDayModal(); });
+          btns.children[1]?.addEventListener("click", async ()=>{
+            if(!confirm("ยืนยันการลบรายการนี้?")) return;
             await apiDelete(id);
             await reloadAndRefresh();
             openDayModal(ymd);
-            showToast('ลบรายการแล้ว','ok');
+            showToast("ลบรายการแล้ว","ok");
           });
         }
         body.appendChild(row);
       });
     }
 
-    document.getElementById('dayModalBookBtn').onclick = ()=>{ openCreateModal(ymd); closeDayModal(); };
-    showBackdrop('dayModal', true);
+    document.getElementById("dayModalBookBtn").onclick = ()=>{ openCreateModal(ymd); closeDayModal(); };
+    showBackdrop("dayModal", true);
   }
-  const closeDayModal = ()=> showBackdrop('dayModal', false);
+  function closeDayModal(){ showBackdrop("dayModal", false); }
 
-  /************ Create/Edit Modal ************/
-  function openCreateModal(prefillYMD=null){
-    currentEditingId = null;
-    document.getElementById('createModalTitle').textContent = 'สร้างการจองห้องประชุม';
-    document.getElementById('submitBtnLabel').textContent = 'บันทึกการจอง';
-
-    const startDateEl = document.getElementById('startDateInput');
-    const endDateEl   = document.getElementById('endDateInput');
-    const today = prefillYMD || todayYMD();
-    startDateEl.value = today; endDateEl.value = today;
-
-    populateTimeSelects();
-
-    document.getElementById('roomSel').value = '';
-    document.getElementById('bookerInput').value = '';
-    document.getElementById('titleInput').value = '';
-    document.getElementById('attInput').value = '';
-
-    updateBookedList();
-    showBackdrop('createModal', true);
-  }
-
-  function openEditModal(id){
-    const bk = bookings.find(x=>x.id===id);
-    if(!bk){ showToast('ไม่พบรายการที่ต้องการแก้ไข','err'); return; }
-    currentEditingId = id;
-
-    document.getElementById('createModalTitle').textContent = 'แก้ไขการจองห้องประชุม';
-    document.getElementById('submitBtnLabel').textContent = 'บันทึกการเปลี่ยนแปลง';
-
-    document.getElementById('roomSel').value = bk.room;
-    document.getElementById('startDateInput').value = bk.date;
-    document.getElementById('endDateInput').value   = bk.date;
-
-    populateTimeSelects();
-    updateBookedList();
-
-    document.getElementById('startSel').value = bk.start;
-    updateEndOptions();
-    document.getElementById('endSel').value = bk.end;
-
-    document.getElementById('bookerInput').value = bk.booker;
-    document.getElementById('titleInput').value = bk.title;
-    document.getElementById('attInput').value = bk.attendees;
-
-    showBackdrop('createModal', true);
-  }
-
-  const closeCreateModal = ()=> showBackdrop('createModal', false);
-
+  /******** Create/Edit ********/
   function populateTimeSelects(){
     const pts = timePoints();
-    const startSel = document.getElementById('startSel');
-    const endSel = document.getElementById('endSel');
+    const startSel = document.getElementById("startSel");
+    const endSel = document.getElementById("endSel");
     startSel.innerHTML = `<option value="" selected disabled>— เลือกเวลาเริ่มต้น —</option>`;
     endSel.innerHTML   = `<option value="" selected disabled>— เลือกเวลาสิ้นสุด —</option>`;
-    for(let i=0;i<pts.length-1;i++){ startSel.insertAdjacentHTML('beforeend', `<option>${pts[i]}</option>`); }
-    for(let i=1;i<pts.length;i++){ endSel.insertAdjacentHTML('beforeend', `<option>${pts[i]}</option>`); }
-    document.getElementById('timeHelp').textContent = '';
+    for(let i=0;i<pts.length-1;i++){ const o=document.createElement("option"); o.value=pts[i]; o.textContent=pts[i]; startSel.appendChild(o); }
+    for(let i=1;i<pts.length;i++){ const o=document.createElement("option"); o.value=pts[i]; o.textContent=pts[i]; endSel.appendChild(o); }
+    document.getElementById("timeHelp").textContent = "";
   }
 
-  function updateBookedList(){
-    const ymd = document.getElementById('startDateInput').value;
-    const room = document.getElementById('roomSel').value;
-    const ul = document.getElementById('bookedList');
-    ul.innerHTML = '';
+  function updateBookedList(ymd){
+    const room = document.getElementById("roomSel").value;
+    const list = bookings
+      .filter(x => x.date===ymd && (!!room ? x.room===room : true))
+      .sort((a,b)=> hhmmToMinutes(a.start)-hhmmToMinutes(b.start));
+    const ul = document.getElementById("bookedList");
+    ul.innerHTML = "";
+    if(list.length===0) ul.innerHTML = `<li class="text-slate-500">— ยังไม่มีข้อมูล —</li>`;
+    else list.forEach(x=>{
+      const li = document.createElement("li");
+      li.textContent = `${sanitizeTime(x.start)} - ${sanitizeTime(x.end)} • ${x.title} • ${x.booker}`;
+      ul.appendChild(li);
+    });
 
-    if (!ymd || !room) {
-      ul.innerHTML = `<li class="text-slate-500">— เลือก “ห้อง” และ “วันเริ่มต้น” ก่อน —</li>`;
-    } else {
-      const list = bookings
-        .filter(x => x.date===ymd && x.room===room)
-        .sort((a,b)=> timeToIndex(a.start)-timeToIndex(b.start));
-      if(list.length===0) ul.innerHTML = `<li class="text-slate-500">— ยังไม่มีข้อมูล —</li>`;
-      else list.forEach(x=>{
-        const li = document.createElement('li');
-        li.textContent = `${x.start} - ${x.end} • ${x.title} • ${x.booker}`;
-        ul.appendChild(li);
-      });
+    // block start options ที่ชน
+    const blocked = new Set();
+    list.forEach(x=>{
+      const s = timeToIndex(x.start), e = timeToIndex(x.end);
+      for(let k=s; k<e; k++) blocked.add(k);
+    });
+    const startSel = document.getElementById("startSel");
+    [...startSel.options].forEach(opt=>{
+      if(!opt.value) return;
+      const idx = timeToIndex(opt.value);
+      opt.disabled = blocked.has(idx);
+    });
 
-      // บล็อก start options ที่ชน
-      const blocked = new Set();
-      list.forEach(x=>{
-        const s = timeToIndex(x.start), e = timeToIndex(x.end);
-        for(let k=s;k<e;k++) blocked.add(k);
-      });
-      const startSel = document.getElementById('startSel');
-      [...startSel.options].forEach(opt=>{
-        if(!opt.value) return;
-        const idx = timeToIndex(opt.value);
-        opt.disabled = blocked.has(idx);
-      });
-    }
-
-    document.getElementById('startSel').value='';
-    document.getElementById('endSel').value='';
+    document.getElementById("startSel").value = "";
+    document.getElementById("endSel").value = "";
     updateEndOptions();
   }
 
   function updateEndOptions(){
-    const startVal = document.getElementById('startSel').value;
-    const endSel = document.getElementById('endSel');
-    const dateVal = document.getElementById('startDateInput').value;
-    const room = document.getElementById('roomSel').value;
-    const daily = bookings.filter(x => x.date===dateVal && x.room===room);
+    const startVal = document.getElementById("startSel").value;
+    const endSel = document.getElementById("endSel");
+    const dateVal = document.getElementById("startDateInput").value;
+    const room = document.getElementById("roomSel").value;
+    const daily = bookings.filter(x => x.date===dateVal && (!!room ? x.room===room : true));
 
     [...endSel.options].forEach(opt=>{ if(opt.value){ opt.disabled=false; opt.hidden=false; } });
 
-    if(!startVal){ document.getElementById('timeHelp').textContent = ''; return; }
+    if(!startVal){ document.getElementById("timeHelp").textContent = ""; return; }
     const sIdx = timeToIndex(startVal);
 
     let firstBlocked = Infinity;
@@ -682,49 +617,94 @@
     const endHelp = (isFinite(firstBlocked))
       ? `สามารถเลือกเวลาสิ้นสุดได้ถึง ${indexToTime(maxEndIdx)}`
       : `สามารถเลือกได้จนถึง 22:00`;
-    document.getElementById('timeHelp').textContent = endHelp;
+    document.getElementById("timeHelp").textContent = endHelp;
   }
 
-  /************ Table (Sort + Pagination) ************/
-  let sortKey = 'date', sortDir = 'asc', page = 1, pageSize = 10;
+  function openCreateModal(prefillYMD=null){
+    currentEditingId = null;
+    document.getElementById("createModalTitle").textContent = "สร้างการจองห้องประชุม";
+    document.getElementById("submitBtnLabel").textContent = "บันทึกการจอง";
+
+    const startDateEl = document.getElementById("startDateInput");
+    const endDateEl   = document.getElementById("endDateInput");
+    const today = prefillYMD || todayYMD();
+    startDateEl.value = today;
+    endDateEl.value   = today;
+
+    document.getElementById("roomSel").value = "";
+    document.getElementById("bookerInput").value = "";
+    document.getElementById("titleInput").value = "";
+    document.getElementById("attInput").value = "";
+
+    populateTimeSelects();
+    updateBookedList(startDateEl.value);
+    showBackdrop("createModal", true);
+  }
+
+  function openEditModal(id){
+    const bk = bookings.find(x=>x.id===id);
+    if(!bk){ showToast("ไม่พบรายการที่ต้องการแก้ไข","err"); return; }
+    currentEditingId = id;
+    document.getElementById("createModalTitle").textContent = "แก้ไขการจองห้องประชุม";
+    document.getElementById("submitBtnLabel").textContent = "บันทึกการเปลี่ยนแปลง";
+
+    document.getElementById("roomSel").value = bk.room;
+    document.getElementById("startDateInput").value = bk.date;
+    document.getElementById("endDateInput").value   = bk.date;
+
+    populateTimeSelects();
+    updateBookedList(bk.date);
+    document.getElementById("startSel").value = sanitizeTime(bk.start);
+    updateEndOptions();
+    document.getElementById("endSel").value = sanitizeTime(bk.end);
+
+    document.getElementById("bookerInput").value = bk.booker;
+    document.getElementById("titleInput").value = bk.title;
+    document.getElementById("attInput").value = bk.attendees;
+
+    showBackdrop("createModal", true);
+  }
+
+  function closeCreateModal(){ showBackdrop("createModal", false); }
+
+  /******** Table ********/
+  let sortKey="date", sortDir="asc", page=1, pageSize=10;
 
   function getSortedBookings(){
-    const list = bookings.filter(b => activeRooms.has(b.room));
-    const out = list.sort((a,b)=>{
-      let va, vb;
-      if (sortKey==='time'){
-        va = timeToIndex(a.start); vb = timeToIndex(b.start);
-        if(a.date!==b.date) return (a.date<b.date? -1:1) * (sortDir==='asc'?1:-1);
-      } else if (sortKey==='attendees'){
+    const list=[...bookings];
+    const out=list.sort((a,b)=>{
+      let va,vb;
+      if(sortKey==="time"){
+        va = hhmmToMinutes(a.start); vb = hhmmToMinutes(b.start);
+        if(a.date!==b.date) return (a.date<b.date? -1:1) * (sortDir==="asc"?1:-1);
+      }else if(sortKey==="attendees"){
         va = Number(a.attendees); vb = Number(b.attendees);
-      } else if (sortKey==='date'){ va=a.date; vb=b.date; }
-      else { va = a[sortKey]; vb = b[sortKey]; }
-      if(va<vb) return (sortDir==='asc'? -1: 1);
-      if(va>vb) return (sortDir==='asc'? 1: -1);
-      const ti = timeToIndex(a.start)-timeToIndex(b.start);
-      if(ti!==0) return ti*(sortDir==='asc'?1:-1);
-      return (a.title||'').localeCompare(b.title||'')*(sortDir==='asc'?1:-1);
+      }else { va = a[sortKey]; vb = b[sortKey]; }
+      if(va<vb) return (sortDir==="asc"? -1: 1);
+      if(va>vb) return (sortDir==="asc"? 1: -1);
+      const ti = hhmmToMinutes(a.start)-hhmmToMinutes(b.start);
+      if(ti!==0) return ti*(sortDir==="asc"?1:-1);
+      return (a.title||"").localeCompare(b.title||"")*(sortDir==="asc"?1:-1);
     });
     return out;
   }
 
   function renderTable(){
-    const tbody = document.getElementById('bookingTbody');
+    const tbody = document.getElementById("bookingTbody");
     const data = getSortedBookings();
     const total = data.length;
-
     const maxPage = Math.max(1, Math.ceil(total / pageSize));
     if(page>maxPage) page = maxPage;
     const startIdx = (page-1)*pageSize;
     const rows = data.slice(startIdx, startIdx+pageSize);
 
-    tbody.innerHTML = '';
+    tbody.innerHTML = "";
     if(rows.length===0){
       tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500">— ไม่มีข้อมูล —</td></tr>`;
     }else{
       rows.forEach(bk=>{
-        const tr = document.createElement('tr');
-        tr.className = 'border-b border-slate-100 hover:bg-slate-50';
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-slate-100 hover:bg-slate-50";
         const manageCell = isAdmin()
           ? `
             <button class="rounded-lg p-2 hover:bg-slate-100 text-amber-600" title="แก้ไข" data-action="edit" data-id="${bk.id}">
@@ -732,32 +712,36 @@
             </button>
             <button class="rounded-lg p-2 hover:bg-slate-100 text-red-600" title="ลบ" data-action="del" data-id="${bk.id}">
               <span class="mi">delete</span>
-            </button>
-          `
+            </button>`
           : `<span class="inline-flex items-center gap-1 text-slate-400"><span class="mi">lock</span> เฉพาะ Admin</span>`;
 
         tr.innerHTML = `
-          <td class="py-2 px-3"><span class="inline-flex items-center gap-2"><span class="room-dot" style="background:${roomColor(bk.room)}"></span>${bk.room}</span></td>
           <td class="py-2 px-3">${fmtDateTh(bk.date)}</td>
-          <td class="py-2 px-3">${bk.start} - ${bk.end}</td>
+          <td class="py-2 px-3">${sanitizeTime(bk.start)} - ${sanitizeTime(bk.end)}</td>
           <td class="py-2 px-3">${bk.title}</td>
           <td class="py-2 px-3">${bk.attendees}</td>
           <td class="py-2 px-3">${bk.booker}</td>
+          <td class="py-2 px-3">
+            <span class="inline-flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full" style="background:${ROOM_COLOR[bk.room]||'var(--c-room1)'}"></span>
+              ${bk.room}
+            </span>
+          </td>
           <td class="py-2 pl-3">${manageCell}</td>
         `;
         if(isAdmin()){
-          tr.querySelectorAll('button[data-action]').forEach(btn=>{
-            const id = btn.getAttribute('data-id');
-            const act = btn.getAttribute('data-action');
-            if(act==='del'){
-              btn.addEventListener('click', async ()=>{
-                if(!confirm('ยืนยันการลบรายการนี้?')) return;
+          tr.querySelectorAll("button[data-action]").forEach(btn=>{
+            const id = btn.getAttribute("data-id");
+            const act = btn.getAttribute("data-action");
+            if(act==="del"){
+              btn.addEventListener("click", async ()=>{
+                if(!confirm("ยืนยันการลบรายการนี้?")) return;
                 await apiDelete(id);
                 await reloadAndRefresh();
-                showToast('ลบรายการแล้ว','ok');
+                showToast("ลบรายการแล้ว","ok");
               });
-            } else if (act==='edit'){
-              btn.addEventListener('click', ()=> openEditModal(id));
+            }else if(act==="edit"){
+              btn.addEventListener("click", ()=> openEditModal(id));
             }
           });
         }
@@ -765,133 +749,94 @@
       });
     }
 
-    document.getElementById('tableInfo').textContent = total>0
+    document.getElementById("tableInfo").textContent = total>0
       ? `แสดง ${startIdx+1}-${Math.min(startIdx+rows.length, total)} จากทั้งหมด ${total} รายการ`
       : `ไม่มีรายการ`;
-
-    document.getElementById('pageIndicator').textContent = `หน้า ${page}/${Math.max(1, Math.ceil(total/pageSize))}`;
+    document.getElementById("pageIndicator").textContent = `หน้า ${page}/${Math.max(1, Math.ceil(total/pageSize))}`;
   }
 
   function setSort(key){
-    if(sortKey===key){ sortDir = (sortDir==='asc' ? 'desc' : 'asc'); }
-    else { sortKey = key; sortDir = 'asc'; }
+    if(sortKey===key){ sortDir = (sortDir==="asc" ? "desc" : "asc"); }
+    else { sortKey = key; sortDir = "asc"; }
     renderTable();
   }
 
-  /************ Submit ************/
+  /******** Submit ********/
   async function handleCreateSubmit(e){
     e.preventDefault();
-    const room = document.getElementById('roomSel').value;
-    const startDate = document.getElementById('startDateInput').value;
-    const endDate   = document.getElementById('endDateInput').value;
-    const start     = document.getElementById('startSel').value;
-    const end       = document.getElementById('endSel').value;
-    const title     = document.getElementById('titleInput').value.trim();
-    const attendees = Number(document.getElementById('attInput').value);
-    const booker    = document.getElementById('bookerInput').value.trim();
+    const room = document.getElementById("roomSel").value;
+    const startDate = document.getElementById("startDateInput").value;
+    const endDate   = document.getElementById("endDateInput").value;
+    const start     = document.getElementById("startSel").value;
+    const end       = document.getElementById("endSel").value;
+    const title     = document.getElementById("titleInput").value.trim();
+    const attendees = Number(document.getElementById("attInput").value);
+    const booker    = document.getElementById("bookerInput").value.trim();
 
     if(!room || !startDate || !endDate || !start || !end || !title || !booker || !Number.isFinite(attendees) || attendees<=0){
-      showToast('กรุณากรอกข้อมูลให้ครบและถูกต้อง','err'); return;
+      showToast("กรุณากรอกข้อมูลให้ครบและถูกต้อง","err"); return;
     }
-    if (timeToIndex(end) <= timeToIndex(start)) {
-      showToast('เวลาสิ้นสุดต้องมากกว่าเวลาเริ่มต้น','err'); return;
-    }
+    if (timeToIndex(end) <= timeToIndex(start)) { showToast("เวลาสิ้นสุดต้องมากกว่าเวลาเริ่มต้น","err"); return; }
 
     try{
       showLoading(true);
       if(currentEditingId){
-        await apiUpdate(currentEditingId, { room, date:startDate, start, end, title, attendees, booker });
-        showToast('บันทึกการเปลี่ยนแปลงแล้ว','ok');
+        await apiUpdate(currentEditingId, { room, date: startDate, start, end, title, attendees, booker });
+        showToast("บันทึกการเปลี่ยนแปลงแล้ว","ok");
       }else{
         if (endDate !== startDate) {
           const res = await apiCreateRange({ room, startDate, endDate, start, end, title, attendees, booker });
-          showToast(`บันทึกการจองสำเร็จ (${res.days.length} วัน)`,'ok');
+          showToast(`บันทึกการจองสำเร็จ (${res.days.length} วัน)`, "ok");
         } else {
-          await apiCreateSingle({ room, date:startDate, start, end, title, attendees, booker });
-          showToast('บันทึกการจองสำเร็จ','ok');
+          await apiCreateSingle({ room, date: startDate, start, end, title, attendees, booker });
+          showToast("บันทึกการจองสำเร็จ","ok");
         }
       }
       closeCreateModal();
       await reloadAndRefresh();
     }catch(err){
       if (err && err.error === 'conflicts' && Array.isArray(err.conflicts)) {
-        const dates = err.conflicts.map(c=>fmtDateTh(c.date)).join(', ');
-        showToast(`ช่วงเวลาชน/ซ้ำในวัน: ${dates}`,'err');
-      } else if (err && err.error === 'overlap'){
-        showToast('ชนเวลาการจองในห้องนี้','err');
-      } else if (err && err.error === 'duplicate_range'){
-        showToast('มีรายการช่วงเวลาเดียวกันอยู่แล้วในห้องนี้','err');
+        const dates = err.conflicts.map(c=>fmtDateTh(c.date)).join(", ");
+        showToast(`ช่วงเวลาชนหรือซ้ำในวัน: ${dates}`,"err");
       } else {
-        showToast((err && err.error) || (err && err.message) || 'ไม่สามารถบันทึกได้','err');
+        showToast((err && err.message) || "ไม่สามารถบันทึกได้","err");
       }
     }finally{
       showLoading(false);
     }
   }
 
-  /************ Init & Wiring ************/
-  async function reloadAndRefresh(){
-    bookings = await apiList();
-    renderCalendar();
-    renderTable();
-  }
+  /******** Init ********/
+  async function reloadAndRefresh(){ bookings = await apiList(); renderCalendar(); renderTable(); }
   function refreshAll(){ renderCalendar(); renderTable(); }
 
-  document.addEventListener('DOMContentLoaded', async ()=>{
-    const now = new Date(); currentYear = now.getFullYear(); currentMonth = now.getMonth();
+  document.addEventListener("DOMContentLoaded", async ()=>{
+    const now=new Date(); currentYear=now.getFullYear(); currentMonth=now.getMonth();
 
-    updateAdminUI();
     showLoading(true);
-    try{
-      await reloadAndRefresh();
-    }catch(e){
-      console.error('API error', e);
-      showToast('ดึงข้อมูลไม่สำเร็จ ตรวจ API_URL','err');
-    }finally{ showLoading(false); }
+    try{ await reloadAndRefresh(); }
+    catch(e){ console.error(e); showToast("ดึงข้อมูลไม่สำเร็จ ตรวจ API_URL","err"); }
+    finally{ showLoading(false); }
 
-    // Calendar controls
-    document.getElementById('prevMonthBtn').addEventListener('click', ()=>{ currentMonth--; if(currentMonth<0){ currentMonth=11; currentYear--; } renderCalendar(); });
-    document.getElementById('nextMonthBtn').addEventListener('click', ()=>{ currentMonth++; if(currentMonth>11){ currentMonth=0; currentYear++; } renderCalendar(); });
-    document.getElementById('todayBtn').addEventListener('click', ()=>{ const t=new Date(); currentYear=t.getFullYear(); currentMonth=t.getMonth(); renderCalendar(); });
+    // events
+    document.getElementById("prevMonthBtn").addEventListener("click", ()=>{ currentMonth--; if(currentMonth<0){ currentMonth=11; currentYear--; } renderCalendar(); });
+    document.getElementById("nextMonthBtn").addEventListener("click", ()=>{ currentMonth++; if(currentMonth>11){ currentMonth=0; currentYear++; } renderCalendar(); });
+    document.getElementById("todayBtn").addEventListener("click", ()=>{ const t=new Date(); currentYear=t.getFullYear(); currentMonth=t.getMonth(); renderCalendar(); });
 
-    // Room filters
-    document.querySelectorAll('.roomFilter').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const room = btn.getAttribute('data-room');
-        if (activeRooms.has(room)) activeRooms.delete(room); else activeRooms.add(room);
-        btn.classList.toggle('bg-indigo-50');
-        btn.classList.toggle('border-indigo-300');
-        refreshAll();
-      });
-    });
-    document.getElementById('roomAllBtn').addEventListener('click', ()=>{
-      activeRooms = new Set(ROOMS.map(r=>r.name));
-      document.querySelectorAll('.roomFilter').forEach(b=> b.classList.remove('bg-indigo-50','border-indigo-300'));
-      refreshAll();
-    });
+    document.getElementById("openCreateBtn").addEventListener("click", ()=> openCreateModal());
+    document.getElementById("adminBtn").addEventListener("click", ()=> openAdminModal());
+    document.getElementById("adminForm").addEventListener("submit", handleAdminLogin);
 
-    // Open modals
-    document.getElementById('openCreateBtn').addEventListener('click', ()=> openCreateModal());
-    document.getElementById('adminBtn').addEventListener('click', ()=> openAdminModal());
+    document.getElementById("startDateInput").addEventListener("change", (e)=> updateBookedList(e.target.value));
+    document.getElementById("roomSel").addEventListener("change", ()=> updateBookedList(document.getElementById("startDateInput").value));
+    document.getElementById("startSel").addEventListener("change", ()=> updateEndOptions());
 
-    // Date & room interactions
-    document.getElementById('roomSel').addEventListener('change', ()=> updateBookedList());
-    document.getElementById('startDateInput').addEventListener('change', ()=> updateBookedList());
-    document.getElementById('endDateInput').addEventListener('change', ()=> {/* ตรวจช่วงก่อน submit */});
-    document.getElementById('startSel').addEventListener('change', ()=> updateEndOptions());
-
-    // Sorting
-    document.querySelectorAll('th.sortable').forEach(th=> th.addEventListener('click', ()=> setSort(th.dataset.key)));
-
-    // Pagination
-    document.getElementById('pageSizeSel').addEventListener('change', (e)=>{ pageSize=Number(e.target.value)||10; page=1; renderTable(); });
-    document.getElementById('firstPageBtn').addEventListener('click', ()=>{ page=1; renderTable(); });
-    document.getElementById('prevPageBtn').addEventListener('click', ()=>{ page=Math.max(1,page-1); renderTable(); });
-    document.getElementById('nextPageBtn').addEventListener('click', ()=>{ const total=getSortedBookings().length; const maxP=Math.max(1,Math.ceil(total/pageSize)); page=Math.min(maxP,page+1); renderTable(); });
-    document.getElementById('lastPageBtn').addEventListener('click', ()=>{ const total=getSortedBookings().length; page=Math.max(1,Math.ceil(total/pageSize)); renderTable(); });
-
-    // Admin form
-    document.getElementById('adminForm').addEventListener('submit', handleAdminLogin);
+    document.querySelectorAll("th.sortable").forEach(th=> th.addEventListener("click", ()=> setSort(th.dataset.key)));
+    document.getElementById("pageSizeSel").addEventListener("change", (e)=>{ pageSize=Number(e.target.value)||10; page=1; renderTable(); });
+    document.getElementById("firstPageBtn").addEventListener("click", ()=>{ page=1; renderTable(); });
+    document.getElementById("prevPageBtn").addEventListener("click", ()=>{ page=Math.max(1,page-1); renderTable(); });
+    document.getElementById("nextPageBtn").addEventListener("click", ()=>{ const total=getSortedBookings().length; const maxP=Math.max(1,Math.ceil(total/pageSize)); page=Math.min(maxP,page+1); renderTable(); });
+    document.getElementById("lastPageBtn").addEventListener("click", ()=>{ const total=getSortedBookings().length; page=Math.max(1,Math.ceil(total/pageSize)); renderTable(); });
   });
   </script>
 </body>
